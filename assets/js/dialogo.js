@@ -233,46 +233,19 @@
   var cliques = 0;
   var relogio;
 
+  var segredo = document.getElementById("segredo");
+
   function abrirSegredo() {
-    if (document.querySelector(".segredo")) return;
-    var anterior = document.activeElement;
+    if (!segredo || !window.bootstrap) return;
+    if (segredo.classList.contains("show")) return;
+    bootstrap.Modal.getOrCreateInstance(segredo).show();
+  }
 
-    var cena = document.createElement("div");
-    cena.className = "segredo";
-
-    var janela = document.createElement("div");
-    janela.className = "confirmar";
-    janela.setAttribute("role", "alertdialog");
-    janela.setAttribute("aria-modal", "true");
-    janela.setAttribute("aria-labelledby", "segredo-frase");
-
-    var frase = document.createElement("p");
-    frase.id = "segredo-frase";
-    frase.textContent = "Just Monika.";
-
-    var ok = document.createElement("button");
-    ok.type = "button";
-    ok.textContent = "OK";
-
-    janela.append(frase, ok);
-    cena.append(janela);
-    document.body.append(cena);
-    ok.focus();
-
-    var fechar = function () {
-      document.removeEventListener("keydown", tecla, true);
-      cena.classList.add("a-sair");
-      setTimeout(function () {
-        cena.remove();
-        if (anterior && anterior.focus) anterior.focus();
-      }, 180);
-    };
-    var tecla = function (e) {
-      if (e.key === "Escape") { e.preventDefault(); fechar(); }
-      if (e.key === "Tab") { e.preventDefault(); ok.focus(); }
-    };
-    ok.addEventListener("click", fechar);
-    document.addEventListener("keydown", tecla, true);
+  if (segredo) {
+    segredo.addEventListener("shown.bs.modal", function () {
+      if (window.getSelection) window.getSelection().removeAllRanges();
+      segredo.querySelector("button").focus();
+    });
   }
 
   document.addEventListener("keydown", function (e) {
@@ -288,6 +261,23 @@
       clearTimeout(relogio);
       relogio = setTimeout(function () { cliques = 0; }, 700);
       if (cliques >= 3) { cliques = 0; abrirSegredo(); }
+    });
+  });
+})();
+
+(function () {
+  var menu = document.getElementById("menu-principal");
+  if (!menu || !window.bootstrap) return;
+  menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (!menu.classList.contains("show")) return;
+      e.preventDefault();
+      var destino = document.querySelector(link.getAttribute("href"));
+      menu.addEventListener("hidden.bs.collapse", function () {
+        if (destino) destino.scrollIntoView();
+        history.replaceState(null, "", link.getAttribute("href"));
+      }, { once: true });
+      bootstrap.Collapse.getOrCreateInstance(menu).hide();
     });
   });
 })();

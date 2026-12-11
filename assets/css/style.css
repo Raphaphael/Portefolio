@@ -22,6 +22,18 @@
   --largura: 1120px;
   --margem: clamp(1.25rem, 4vw, 2.5rem);
   --curva: cubic-bezier(.2, .7, .2, 1);
+
+  --bs-body-bg: var(--tinta);
+  --bs-body-color: var(--fita);
+  --bs-body-font-family: var(--texto);
+  --bs-emphasis-color: var(--fita);
+  --bs-secondary-color: var(--blazer);
+  --bs-link-color: var(--esmeralda);
+  --bs-link-color-rgb: 127, 212, 138;
+  --bs-link-hover-color: var(--esmeralda);
+  --bs-link-hover-color-rgb: 127, 212, 138;
+  --bs-border-color: var(--rosa-linha);
+  --bs-heading-color: inherit;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -136,6 +148,21 @@ p { margin: 0; }
 .menu a:hover { color: var(--fita); background: var(--rosa-tenue); }
 .menu a[aria-current="true"] { color: var(--tinta); background: var(--rosa); }
 
+.navbar { --bs-navbar-padding-y: 0.7rem; }
+.navbar-toggler {
+  padding: 0.15rem 0.55rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--rosa);
+  border: 1.5px solid var(--rosa-linha);
+  border-radius: 10px;
+}
+.navbar-toggler:focus { box-shadow: 0 0 0 3px var(--rosa-linha); }
+@media (max-width: 767.98px) {
+  .menu { gap: 0.2rem; padding: 0.75rem 0 0.35rem; }
+  .menu a { padding: 0.6rem 0.9rem; }
+}
+
 .sala {
   position: relative;
   overflow: hidden;
@@ -161,10 +188,6 @@ p { margin: 0; }
   position: relative;
   max-width: var(--largura);
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
-  gap: 2rem;
 }
 .logo {
   font-size: clamp(3.75rem, 10vw, 7.5rem);
@@ -349,12 +372,6 @@ p { margin: 0; }
   margin-bottom: 2rem;
 }
 
-.sobre {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-}
 .poema {
   position: relative;
   padding: 2.75rem 2rem 2rem 3.5rem;
@@ -506,12 +523,6 @@ p { margin: 0; }
 }
 .botao:hover, .botao:focus-visible { background: var(--rosa); color: var(--tinta); }
 
-.caderno {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  align-items: stretch;
-}
 .pagina {
   position: relative;
   padding: var(--linha) 1.25rem var(--linha) 3.75rem;
@@ -605,13 +616,8 @@ p { margin: 0; }
 @media (max-width: 900px) {
 
   .vn-abertura { margin-top: -4rem; }
-  .sobre { grid-template-columns: 1fr; }
-  .caderno { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .topo-dentro { flex-wrap: wrap; row-gap: 0.4rem; }
-  .menu { width: 100%; overflow-x: auto; }
-  .menu a { padding: 0.35rem 0.6rem; font-size: 0.92rem; }
   .vn { padding: 1.7rem 1.2rem 1.3rem; }
   .vn-abertura { padding-bottom: 2.6rem; }
   .vn-rapido { gap: 0.75rem; }
@@ -726,19 +732,13 @@ p { margin: 0; }
     animation-timeline: view();
     animation-range: entry 0% entry 55%;
   }
-  .caderno .pagina:nth-child(even) { animation-range: entry 8% entry 63%; }
+  .caderno > :nth-child(even) .pagina { animation-range: entry 8% entry 63%; }
 }
 @keyframes deslizar-pagina {
   from { opacity: 0; transform: translateY(48px) rotate(-0.6deg); }
   to   { opacity: 1; transform: none; }
 }
 
-.contacto {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
-}
 .chibi {
   width: clamp(150px, 20vw, 220px);
   height: auto;
@@ -779,8 +779,7 @@ p { margin: 0; }
 }
 .contacto .escolhas { margin-top: 1.5rem; }
 
-@media (max-width: 600px) {
-  .contacto { grid-template-columns: 1fr; justify-items: start; }
+@media (max-width: 575.98px) {
   .chibi { width: 140px; }
   .balao::before { left: 2.5rem; top: -14px; margin-top: 0; transform: rotate(135deg); }
 }
@@ -805,12 +804,6 @@ p { margin: 0; }
 }
 .apresentacao a:hover { text-decoration-color: var(--rosa); }
 
-@media (max-width: 900px) {
-  .sala-grelha { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; }
-}
-@media (max-width: 700px) {
-  .sala-grelha { grid-template-columns: 1fr; }
-}
 
 .sala {
   background:
@@ -1096,21 +1089,13 @@ p { margin: 0; }
   src: url("https://fonts.cdnfonts.com/s/16668/RifficFree-Bold.woff") format("woff");
 }
 .segredo {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
+  --bs-modal-width: 520px;
   background:
     radial-gradient(circle, #ffdff0 0 27px, transparent 28px) 0 0 / 124px 124px,
     radial-gradient(circle, #ffdff0 0 27px, transparent 28px) 62px 62px / 124px 124px,
     rgba(255, 255, 255, 0.94);
-  animation: segredo-entrar 200ms ease both;
 }
-.segredo.a-sair { animation: segredo-sair 180ms ease forwards; }
-@keyframes segredo-entrar { from { opacity: 0; } to { opacity: 1; } }
-@keyframes segredo-sair { to { opacity: 0; } }
+.modal-backdrop { --bs-backdrop-opacity: 0; }
 
 .confirmar {
   width: min(100%, 520px);
@@ -1140,6 +1125,7 @@ p { margin: 0; }
   background: none;
   border: 0;
   cursor: pointer;
+  align-self: center;
 }
 .confirmar button:hover {
   color: #ffeef8;
@@ -1148,6 +1134,4 @@ p { margin: 0; }
 .confirmar button:focus { outline: none; }
 .confirmar button:focus-visible { outline: 2px dashed #bb5599; outline-offset: 4px; border-radius: 6px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .segredo, .segredo.a-sair { animation: none; }
-}
+.chibi, .autocolante, .confirmar { -webkit-user-select: none; user-select: none; }
